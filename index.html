@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<script id="fdsas-build">window.FDSAS_BUILD="20261201183820";</script>
+<script id="fdsas-build">window.FDSAS_BUILD="20261201184920";</script>
 <script id="fdsas-audit">
 /* ===== FDSAS ADM — Auditoria de erros =====
    Registra automaticamente erros do app (código, banco, avisos de falha) com:
@@ -1267,6 +1267,26 @@ html[data-theme="light"] .roe-audit-msg{background:#e9f7ef;border-color:#a9dcc0;
 html[data-theme="light"] .roe-audit-msg.err{background:#fff1f2;border-color:#f1b9bf;color:#9b1626}
 .roe-audit-card input,.roe-audit-card textarea{background:#050607!important;color:#f0f4f5!important;border:1px solid #33424b!important;border-radius:10px!important;padding:8px 10px!important;font-size:14px!important}
 html[data-theme="light"] .roe-audit-card input,html[data-theme="light"] .roe-audit-card textarea{background:#fff!important;color:#18202a!important;border-color:#cfd5db!important}
+/* ===== Celular: sem "cartão dentro de cartão" (o conteúdo usa a largura da tela) ===== */
+@media (max-width:899px){
+  #content{padding-left:10px!important;padding-right:10px!important}
+  /* cartões de primeiro nível: recuo moderado */
+  #content .clean-panel,#content .card,#content .ops-intelligence,#content .clean-admin-card,#content .conference-complete-chart,#content .daily-evolution-report{padding-left:12px!important;padding-right:12px!important}
+  #content details.dashboard-panel{padding:0!important}
+  #content details.dashboard-panel>summary{padding:12px!important}
+  /* molduras intermediárias (só agrupam): sem recuo lateral, sem borda, sem fundo */
+  #content .dashboard-panel-body,#content .separation-error-panel,#content .se-error-correction-list,#content .profile-user-details,#content .load-detail-body-v17,#content .roe-card-v19,
+  #content .dashboard-panel-body>.clean-panel,#content .separation-error-panel .conference-complete-chart,#content .clean-panel .conference-complete-chart,#content .clean-panel .clean-panel,#content .card .card,#content .card .roe-card-v19{
+    padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+  #content .dashboard-panel-body{padding:4px 12px 12px!important}
+  #content .clean-admin-card .clean-admin-group{padding-left:0!important;padding-right:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin-left:0!important;margin-right:0!important}
+  #content .clean-admin-card .clean-admin-group>summary{padding-left:2px!important;padding-right:2px!important}
+  /* itens de lista: mantêm a borda, recuo pequeno */
+  #content .se-error-occurrence-card,#content .se-error-person-card,#content .clean-admin-row,#content .profile-user-fold,#content .ops-item,#content .clean-alert,#content .evening-ranking-row,#content .clean-approval-card,#content .load-report-card-v17{padding-left:10px!important;padding-right:10px!important;margin-left:0!important;margin-right:0!important}
+  #content .se-error-summary-fold-v17{padding-left:10px!important;padding-right:10px!important;margin-left:0!important;margin-right:0!important}
+  #content .loading-rotation-setting{padding:8px 10px!important;margin-left:0!important;margin-right:0!important}
+  #content .se-error-occurrence-card>div,#content .se-error-person-card>div{margin-left:0!important;margin-right:0!important}
+}
 /* ===== Visual no padrão SAS (prévia) — mantém as cores do FDSAS =====
    Só vale com html.sas-skin (ativado pelo link ?visual=sas). */
 html.sas-skin{--sk-bg:#07080a;--sk-card:#0d0f12;--sk-card2:#111419;--sk-line:rgba(255,255,255,.08);--sk-line2:rgba(226,29,46,.35);--sk-text:#f4f6f8;--sk-muted:#9aa3ad;--sk-brand:#e21d2e;--sk-accent:#62cde0}
