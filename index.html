@@ -4,13 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script id="fdsas-build">window.FDSAS_BUILD="20261201174930";</script>
 <script id="fdsas-audit">
 /* ===== FDSAS ADM — Auditoria de erros =====
    Registra automaticamente erros do app (código, banco, avisos de falha) com:
    tela, usuário, aparelho, passo a passo dos últimos toques e foto da tela no momento do erro.
    Os registros vão para a tabela app_error_logs (só o gestor vê). */
 (function(){
-  var VERSION='2026.12.01';
+  var VERSION=window.FDSAS_BUILD||'';
   var QKEY='fdsas_audit_queue', MAX_QUEUE=30, MAX_CRUMBS=30, sentThisSession={}, crumbs=[], sending=false, shotBusy=false;
   window.FDSAS_VERSION=VERSION;
 
@@ -2475,6 +2476,34 @@ var roeWarehouseSchemaReady=false,roeWarehouses=[];
   var prev=window.render;
   if(typeof prev==='function')window.render=function(){var r=prev.apply(this,arguments);setTimeout(mount,0);return r};
   setInterval(function(){if(typeof view!=='undefined'&&view==='separatorIndicators'&&isConf()&&!st.loading)load()},60000);
+})();
+</script>
+<script id="fdsas-auto-update">
+/* Atualização automática: quando uma versão nova é publicada, o app recarrega sozinho
+   (espera a pessoa sair da tela de lançamento para não perder o que está digitando). */
+(function(){
+  var MINE=window.FDSAS_BUILD||'';
+  var pending=false,shown=false;
+  function busy(){try{return typeof view!=='undefined'&&(view==='new'||view==='edit'||view==='firstAccess'||view==='resetPassword')}catch(e){return false}}
+  function reloadNow(){try{sessionStorage.setItem('fdsas_updated_to',pending)}catch(e){}location.reload()}
+  function banner(){
+    if(shown)return;shown=true;
+    var d=document.createElement('div');d.id='fdsasUpdateBanner';
+    d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9998;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#0b1d22;border:1px solid #62cde0;color:#e9fbff;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 8px 30px #000a';
+    d.innerHTML='<span>Nova versão do app disponível.</span>';
+    var b=document.createElement('button');b.textContent='Atualizar';b.style.cssText='flex:none;padding:8px 12px;border-radius:10px;border:0;background:#62cde0;color:#041015;font-weight:800';b.onclick=reloadNow;d.appendChild(b);document.body.appendChild(d);
+  }
+  async function check(){
+    if(!MINE||!navigator.onLine)return;
+    try{
+      var r=await fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+      var t=await r.text();var m=t.match(/window\.FDSAS_BUILD="([^"]+)"/);if(!m)return;
+      if(m[1]!==MINE){pending=m[1];if(!busy()&&document.visibilityState==='visible')reloadNow();else banner()}
+    }catch(e){}
+  }
+  setInterval(function(){if(pending&&!busy())reloadNow();else check()},120000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+  setTimeout(check,20000);
 })();
 </script>
 </body>
